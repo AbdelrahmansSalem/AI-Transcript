@@ -1,0 +1,226 @@
+import 'package:ai_transcript/Speech/cubit/cubit.dart';
+import 'package:ai_transcript/Speech/cubit/states.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class SpeechScreen extends StatelessWidget {
+  const SpeechScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<SpeechCubit>(
+      create: (context) => SpeechCubit()..initSpeech(),
+      child: BlocConsumer<SpeechCubit, SpeechStates>(
+        builder: (context, state) {
+          var _cubit = SpeechCubit.get(context);
+          var size = MediaQuery.sizeOf(context);
+
+          return Scaffold(
+            resizeToAvoidBottomInset: false,
+            appBar: AppBar(
+              title: Text(
+                "AI Transcript",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 28),
+              ),
+              centerTitle: true,
+            ),
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  spacing: 8,
+                  children: [
+                    Text(
+                      "Record audio or upload file to tanscribe with AI",
+                      style:
+                          TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
+                    ),
+                    InkWell(
+                      onTap: () {
+                        if (_cubit.speechToText.isNotListening) {
+                          _cubit.startListening();
+                        } else {
+                          _cubit.stopListening();
+                        }
+                      },
+                      child: Card(
+                        color: _cubit.speechToText.isListening
+                            ? Colors.deepOrange
+                            : const Color(0xFF73BBF7),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            spacing: 8,
+                            children: [
+                              Icon(
+                                _cubit.speechToText.isListening
+                                    ? Icons.stop
+                                    : Icons.mic_none_rounded,
+                                size: 28,
+                                color: Colors.white,
+                              ),
+                              Text(
+                                _cubit.speechToText.isListening
+                                    ? "Stop Recording"
+                                    : "Start Recording",
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 16),
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      spacing: 4,
+                      children: [
+                        Expanded(
+                          child: Divider(
+                            color: Colors.grey,
+                            height: 0.5,
+                          ),
+                        ),
+                        Text(
+                          "OR",
+                          style: TextStyle(fontWeight: FontWeight.w500),
+                        ),
+                        Expanded(
+                          child: Divider(
+                            color: Colors.grey,
+                            height: 0.5,
+                          ),
+                        ),
+                      ],
+                    ),
+                    InkWell(
+                      onTap: () {
+                        _cubit.pickAudioFile();
+                      },
+                      child: Card(
+                        elevation: 3,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Container(
+                            width: double.infinity,
+                            child: Column(
+                              spacing: 8,
+                              children: [
+                                Icon(
+                                  Icons.file_upload_outlined,
+                                  size: 36,
+                                  color: const Color(0xFF73BBF7),
+                                ),
+                                Text(
+                                  "Upload Audio File ",
+                                  style: TextStyle(
+                                      color: Colors.grey[600],
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 16),
+                                ),
+                                Card(
+                                  elevation: 4,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text(
+                                      "MP3,WAV,M4A,WEBM,OGG",
+                                      style: TextStyle(
+                                          color: Colors.grey[600],
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 16),
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      spacing: 4,
+                      children: [
+                        Expanded(
+                          child: Divider(
+                            color: Colors.grey,
+                            height: 0.5,
+                          ),
+                        ),
+                        Text(
+                          "OR",
+                          style: TextStyle(fontWeight: FontWeight.w500),
+                        ),
+                        Expanded(
+                          child: Divider(
+                            color: Colors.grey,
+                            height: 0.5,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Card(
+                      elevation: 4,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 8,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              spacing: 8,
+                              children: [
+                                Icon(
+                                  Icons.article_outlined,
+                                  size: 16,
+                                ),
+                                Text(
+                                  "Paste Text Transcript",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 12),
+                                )
+                              ],
+                            ),
+                            TextFormField(
+                              controller: _cubit.textController,
+                              style: TextStyle(decoration: TextDecoration.none),
+                              keyboardType: TextInputType.multiline,
+                              maxLines: null,
+                              onTapOutside: (event) {
+                                FocusScope.of(context)
+                                    .requestFocus(new FocusNode());
+                              },
+                              decoration: InputDecoration(
+                                hintText: "Paste Your Transcript here..",
+                                border: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                        color: Colors.grey, width: 1.0),
+                                    borderRadius: BorderRadius.circular(4)),
+                                focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                        color: Colors.grey, width: 1.0),
+                                    borderRadius: BorderRadius.circular(4)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+        listener: (context, state) {},
+      ),
+    );
+  }
+}
