@@ -11,6 +11,24 @@ class SpeechCubit extends Cubit<SpeechStates> {
   static SpeechCubit get(context) => BlocProvider.of(context);
 
   TextEditingController textController = TextEditingController(text: "");
+  TextEditingController defultPromptController = TextEditingController(text: '''
+You are an advanced transcript editor. Your role is to take raw text and improve it by:
+
+1. Correcting grammar, spelling, and punctuation errors.
+2. Enhancing clarity and readability while keeping the original meaning intact.
+3. Removing filler words, repetitions, and awkward phrasing.
+4. Maintaining a natural, conversational flow.
+5. Flagging any unclear or problematic sections for review.
+
+Example Input Transcript:
+so um today i was talking with my manager and he say that the report is late but i already send it yesterday i think maybe he didnt check his email yet but anyway we just decide to review it together later
+
+Example Output Transcript:
+Today, I spoke with my manager, and he mentioned that the report was late. However, I had already sent it yesterday, so perhaps he hadn’t checked his email yet. In the end, we agreed to review it together later.
+''');
+
+// Now apply the same process to this transcript:
+// [Paste your transcript here]
 
   SpeechToText speechToText = SpeechToText();
 
