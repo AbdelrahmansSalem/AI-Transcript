@@ -1,6 +1,10 @@
 name: ai_transcript
 description: "A new Flutter project."
+<<<<<<< HEAD
 publish_to: 'none'
+=======
+publish_to: "none"
+>>>>>>> f87db9a (Final Changes Adding python file and complete the UI)
 version: 0.1.0
 
 environment:
@@ -13,6 +17,10 @@ dependencies:
     sdk: flutter
   flutter_bloc: ^9.1.1
   flutter_launcher_icons: ^0.14.4
+<<<<<<< HEAD
+=======
+  http: ^1.6.0
+>>>>>>> f87db9a (Final Changes Adding python file and complete the UI)
   speech_to_text: ^7.3.0
 
 dev_dependencies:
@@ -28,4 +36,9 @@ flutter_launcher_icons:
 flutter:
   uses-material-design: true
 
+<<<<<<< HEAD
 
+=======
+  assets:
+    - assets/cleaned.png
+>>>>>>> f87db9a (Final Changes Adding python file and complete the UI)
